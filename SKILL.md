@@ -1,20 +1,18 @@
 ---
 name: long-running-task-prompt
-description: Use when a builder wants to design an ideal prompt for a long-running autonomous agent task, overnight run, Codex /goal mode session, Claude lane, or Hermes cron job. Produces a self-contained prompt with PRD-style acceptance criteria, guardrails, checkpoints, verification, and clarification questions for missing inputs.
+description: Use when a builder wants to design an ideal prompt for a long-running autonomous agent task, overnight run, Codex /goal mode session, Claude lane, scheduled agent run, or tmux-backed worker. Produces a self-contained prompt with PRD-style acceptance criteria, guardrails, checkpoints, verification, and clarification questions for missing inputs.
 version: 1.0.0
-author: Hermes Agent
+author: Community
 license: MIT
 metadata:
-  hermes:
-    tags: [prompting, autonomous-agents, overnight, codex, claude, cron, guardrails]
-    related_skills: [phased-overnight-cronjobs, hermes-orchestrating-claude-lanes, subagent-driven-development, test-driven-development]
+  tags: [prompting, autonomous-agents, overnight, codex, claude, scheduled-runs, guardrails]
 ---
 
 # Long-Running Task Prompt Builder
 
 ## Overview
 
-Use this skill to turn a rough user request into a high-leverage prompt for long-running autonomous work: overnight Codex `/goal` mode runs, Claude Code lanes, Hermes cron jobs, tmux-backed workers, or any agent expected to keep making progress without supervision.
+Use this playbook to turn a rough request into a high-leverage prompt for long-running autonomous work: overnight Codex `/goal` mode runs, Claude Code lanes, scheduled agent jobs, tmux-backed workers, or any agent expected to keep making progress without supervision.
 
 The core pattern is:
 
@@ -25,7 +23,7 @@ The core pattern is:
 5. Require real verification, not self-reported completion.
 6. Ask the user for any missing information that materially changes quality or risk.
 
-This is adapted from the Codex `/goal` mode technique: a detailed PRD, a clear stop condition, repo-enforced guardrails, layered tests, and durable reports.
+This is adapted from BOOTOSHI’s X post on Codex `/goal` mode and overnight autonomous workflows: a detailed PRD, a clear stop condition, repo-enforced guardrails, layered tests, and durable reports. Source: https://x.com/kingbootoshi/status/2052510026535936157
 
 ## When to Use
 
@@ -53,7 +51,7 @@ When using this skill, produce:
 
 1. **Missing clarity questions** only if needed.
 2. **A copy-pastable long-running prompt**.
-3. **Optional launch notes** if the target runner matters, e.g. Codex `/goal`, Claude Code, Hermes cron, tmux lane.
+3. **Optional launch notes** if the target runner matters, e.g. Codex `/goal`, Claude Code, scheduled agent job, tmux lane.
 
 Keep the final prompt clean and pasteable. Avoid preambles inside the prompt unless useful to the agent.
 
@@ -65,7 +63,7 @@ Ask the user for clarification before producing the final prompt if any missing 
 
 Ask if missing:
 
-- **Target runner:** Codex `/goal`, Claude Code, Hermes cron, tmux lane, or other.
+- **Target runner:** Codex `/goal`, Claude Code, scheduled agent job, tmux lane, or other.
 - **Repo/project path:** exact directory or artifact root.
 - **Objective:** what should exist or be changed by the end.
 - **Done condition:** how we know the task is complete.
@@ -381,9 +379,9 @@ For Claude lanes:
 - Require a lane report file.
 - If running overnight, pair lanes with a watchdog/summary process.
 
-### Hermes Cron
+### Scheduled Agent Jobs
 
-For Hermes cron jobs:
+For scheduled or recurring agent jobs:
 - Make the prompt completely self-contained.
 - Pin model if the run matters.
 - Use durable checkpoints.
@@ -403,7 +401,7 @@ For research or generation jobs:
 
 Ask only the questions that matter. Examples:
 
-- “What runner is this for: Codex `/goal`, Claude Code, Hermes cron, or tmux lane?”
+- “What runner is this for: Codex `/goal`, Claude Code, scheduled agent job, or tmux lane?”
 - “What repo/path should the agent work in?”
 - “What exact artifact should exist when you wake up?”
 - “Can it change tests/build config, or only app code?”

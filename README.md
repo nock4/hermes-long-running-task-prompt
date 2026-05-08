@@ -1,8 +1,10 @@
-# Hermes Long-Running Task Prompt Skill
+# Long-Running Task Prompt Playbook
 
-A standalone Hermes skill for turning rough task ideas into strong prompts for long-running autonomous agent work: overnight Codex `/goal` sessions, Claude Code lanes, Hermes cron jobs, tmux-backed workers, and multi-hour implementation/research runs.
+A practical prompt playbook for turning rough task ideas into strong prompts for long-running autonomous agent work: overnight Codex `/goal` sessions, Claude Code lanes, scheduled agent jobs, tmux-backed workers, and multi-hour implementation/research runs.
 
-The skill helps builders create prompts with:
+Inspired by [BOOTOSHI’s X post on mastering overnight workflows with Codex `/goal` mode](https://x.com/kingbootoshi/status/2052510026535936157): use a detailed PRD, a concrete stop condition, code-enforced guardrails, layered tests, and durable progress reports so an agent can keep working productively without supervision.
+
+The playbook helps builders create prompts with:
 
 - PRD-style mission statements
 - mechanical “done means” acceptance criteria
@@ -19,33 +21,17 @@ Builders using autonomous coding agents who want to wake up to reviewable result
 
 ## Files
 
-- `SKILL.md` - the Hermes skill
+- `SKILL.md` - the reusable prompt-building playbook
 - `.gitignore` - minimal ignore rules
 - `GITHUB_BLURB.md` - suggested GitHub metadata
 - `LICENSE` - MIT license
 
-## Install
+## Use it
 
-Clone this repo into your Hermes skills folder:
-
-```bash
-git clone https://github.com/nock4/hermes-long-running-task-prompt.git ~/.hermes/skills/autonomous-ai-agents/long-running-task-prompt
-```
-
-Or copy `SKILL.md` into any Hermes skill directory:
+Read `SKILL.md`, then ask your agent to apply it to a task. Example prompts:
 
 ```text
-~/.hermes/skills/autonomous-ai-agents/long-running-task-prompt/SKILL.md
-```
-
-Then start a new Hermes session so the skill loader picks it up.
-
-## Usage examples
-
-Ask Hermes:
-
-```text
-Use long-running-task-prompt to create a Codex goal-mode prompt for this refactor.
+Use the long-running task prompt playbook to create a Codex goal-mode prompt for this refactor.
 ```
 
 ```text
@@ -56,6 +42,16 @@ Generate an overnight Claude lane prompt for this repo. Ask me for anything miss
 Turn this project idea into a long-running autonomous task prompt with checkpoints and verification.
 ```
 
+## Core pattern
+
+1. Write a concrete PRD-style mission.
+2. Define what “done” means mechanically.
+3. Set scope boundaries: allowed paths, forbidden paths, risky actions.
+4. Add guardrails the agent should not bypass.
+5. Require layered verification: unit, integration, end-to-end where relevant.
+6. Checkpoint progress to disk so the run can survive interruption.
+7. End with a final report that includes changed files, commands run, results, risks, and next steps.
+
 ## Notes
 
-This is a recipe skill, not a code package. It teaches Hermes how to produce better long-running task prompts.
+This is a recipe/playbook, not a code package. It is intentionally tool-agnostic: use it with Codex, Claude Code, local agent harnesses, scheduled jobs, or any autonomous coding workflow.
